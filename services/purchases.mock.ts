@@ -18,13 +18,17 @@ export function withLocalDiscount(plans: SubscriptionPlan[], partner?: PartnerIn
   if (!percent) return plans;
   return plans.map((plan) => {
     const cents = Math.round(plan.priceCents * (1 - percent / 100));
+    const priceLabel = `${formatBRL(cents)}${SUFFIX[plan.period]}`;
     return {
       ...plan,
       discount: {
         percent,
-        priceLabel: `${formatBRL(cents)}${SUFFIX[plan.period]}`,
+        priceLabel,
         pricePerMonthLabel: `${formatBRL(Math.round(cents / MONTHS[plan.period]))}/mês`,
-        termsLabel: `${partner.perk}; depois, ${plan.priceLabel}`,
+        // Vitalício (oferta do RevenueCat) não tem "depois"; os de 1ª cobrança voltam ao preço cheio.
+        termsLabel: partner.offeringId
+          ? `${priceLabel} enquanto a assinatura estiver ativa`
+          : `${partner.perk}; depois, ${plan.priceLabel}`,
       },
     };
   });
