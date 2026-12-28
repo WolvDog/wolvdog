@@ -17,3 +17,8 @@ Gemini/
 
 # Documentos da empresa (contrato social, CNPJ, alvará) — dados pessoais, nunca versionar
 docs/Alteração Contrato Social Wolv/
+
+# Chaves privadas da Apple: nunca vao para o repositorio nem para os builds
+*.p8
+*.p12
+AuthKey_*
