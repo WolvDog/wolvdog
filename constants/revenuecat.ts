@@ -2,11 +2,11 @@
  * Chaves PÚBLICAS do SDK do RevenueCat (projeto WolvDog). Podem ficar no código: só leem ofertas e registram compras.
  * A chave secreta do RevenueCat nunca entra no app.
  * - android: app "WolvDog (Play Store)", package com.wolvdog.app
- * - ios: sai quando a conta da Apple for ativada e o app da App Store for criado no RevenueCat (vazia = compras simuladas no iPhone)
+ * - ios: app "WolvDog (App Store)", bundle com.wolvdog.app
  */
 export const REVENUECAT_API_KEYS = {
   android: 'goog_BVBTlMahxyIgLDyNvYSkkYVHtUk',
-  ios: '',
+  ios: 'appl_nGpZnrGPKSqeaOodjUKAKKFTbOD',
 };
 
 /**

@@ -17,7 +17,7 @@ export { PRO_ENTITLEMENT_ID, type PurchaseResult } from './purchases.types';
  * - Planos: oferta "default", pacotes $rc_six_month e $rc_monthly; preço e teste grátis vêm da loja.
  * - Cupom vitalício: oferta do RevenueCat com planos de preço menor (partners.offering_id), comprada no lugar do plano cheio.
  * - Cupom só na 1ª cobrança (Android): oferta do plano base com a tag do cupom (partners.google_offer_tag).
- * Sem chave para a plataforma (iPhone até a Apple ativar) ou com PURCHASES_MOCK, usa as compras simuladas.
+ * Sem chave para a plataforma ou com PURCHASES_MOCK, usa as compras simuladas.
  */
 const API_KEY = Platform.OS === 'ios' ? REVENUECAT_API_KEYS.ios : Platform.OS === 'android' ? REVENUECAT_API_KEYS.android : '';
 const LIVE = !PURCHASES_MOCK && API_KEY.length > 0;
