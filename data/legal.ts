@@ -32,7 +32,7 @@ const CONTACT = `Fale com a gente pelo e-mail ${COMPANY.email}.`;
 
 export const PRIVACY_POLICY: LegalDoc = {
   title: 'Política de Privacidade',
-  updatedAt: '2026-11-16',
+  updatedAt: '2026-12-28',
   intro:
     `O ${COMPANY.brand} é um app de treino para cães, oferecido pela ${COMPANY.name} (CNPJ ${COMPANY.cnpj}). ` +
     'Esta política explica quais dados coletamos, para que usamos e como você controla seus dados, conforme a Lei Geral de Proteção de Dados (LGPD).',
@@ -73,6 +73,7 @@ export const PRIVACY_POLICY: LegalDoc = {
         'Expo: hospedagem da versão web e envio de notificações.',
         'Google Firebase: entrega de notificações no Android.',
         'Apple e Google: lojas de aplicativos e pagamentos da assinatura.',
+        'RevenueCat: gerenciamento das assinaturas (identificador da conta e histórico de compras do Pro).',
       ],
     },
     {
@@ -98,7 +99,9 @@ export const PRIVACY_POLICY: LegalDoc = {
     },
     {
       title: 'Público do app',
-      paragraphs: ['O WolvDog é destinado a maiores de 18 anos. Não coletamos de propósito dados de crianças.'],
+      paragraphs: [
+        'O WolvDog é feito para tutores adultos. Menores de 18 anos só devem usar o app com autorização e supervisão dos pais ou responsáveis, que respondem pela conta e pela assinatura. Não coletamos de propósito dados de crianças.',
+      ],
     },
     {
       title: 'Segurança',
