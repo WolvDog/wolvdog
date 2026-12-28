@@ -14,7 +14,7 @@ export { PRO_ENTITLEMENT_ID, type PurchaseResult } from './purchases.types';
 /**
  * Assinatura de verdade pelo RevenueCat (App Store / Google Play).
  * - Conta: o app_user_id do RevenueCat é o id do Supabase, e o webhook (supabase/functions/revenuecat-webhook) marca profiles.is_pro.
- * - Planos: oferta "default", pacotes $rc_annual, $rc_six_month e $rc_monthly; preço e teste grátis vêm da loja.
+ * - Planos: oferta "default", pacotes $rc_six_month e $rc_monthly; preço e teste grátis vêm da loja.
  * - Cupom vitalício: oferta do RevenueCat com planos de preço menor (partners.offering_id), comprada no lugar do plano cheio.
  * - Cupom só na 1ª cobrança (Android): oferta do plano base com a tag do cupom (partners.google_offer_tag).
  * Sem chave para a plataforma (iPhone até a Apple ativar) ou com PURCHASES_MOCK, usa as compras simuladas.
@@ -22,15 +22,15 @@ export { PRO_ENTITLEMENT_ID, type PurchaseResult } from './purchases.types';
 const API_KEY = Platform.OS === 'ios' ? REVENUECAT_API_KEYS.ios : Platform.OS === 'android' ? REVENUECAT_API_KEYS.android : '';
 const LIVE = !PURCHASES_MOCK && API_KEY.length > 0;
 
-const PERIOD_SUFFIX: Record<PlanPeriod, string> = { annual: 'ano', semiannual: 'semestre', monthly: 'mês' };
+const PERIOD_SUFFIX: Record<PlanPeriod, string> = { semiannual: 'semestre', monthly: 'mês' };
 const DAYS_PER_UNIT: Record<string, number> = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 };
-const MONTHS: Record<PlanPeriod, number> = { annual: 12, semiannual: 6, monthly: 1 };
-const PERIOD_WORDS: Record<PlanPeriod, [string, string]> = { annual: ['ano', 'anos'], semiannual: ['semestre', 'semestres'], monthly: ['mês', 'meses'] };
+const MONTHS: Record<PlanPeriod, number> = { semiannual: 6, monthly: 1 };
+const PERIOD_WORDS: Record<PlanPeriod, [string, string]> = { semiannual: ['semestre', 'semestres'], monthly: ['mês', 'meses'] };
 
 let configured = false;
 let currentUserId: string | null = null;
 let notifyPro: (isPro: boolean) => void = () => {};
-/** Pacotes da última leitura da oferta, por identificador ($rc_annual…). */
+/** Pacotes da última leitura da oferta, por identificador ($rc_six_month…). */
 let packages = new Map<string, PurchasesPackage>();
 /** Todas as ofertas do RevenueCat (para os cupons de desconto vitalício). */
 let allOfferings: Record<string, { availablePackages: PurchasesPackage[] }> = {};

@@ -61,9 +61,8 @@ Paleta do uniforme do Wolverine (amarelo `#FFC72C`, azul `#1E3A8A`, preto e bran
 
 | Plano | Preço | Por cão adicional (50%) | Pacote RevenueCat |
 | --- | --- | --- | --- |
-| Mensal | R$ 34,99/mês | R$ 17,49/mês | `$rc_monthly` + `wolvdog_extra_pet_monthly` |
-| Semestral | R$ 179,99/semestre | R$ 89,99/semestre | `$rc_six_month` + `wolvdog_extra_pet_semiannual` |
-| Anual (melhor valor) | R$ 259,99/ano | R$ 129,99/ano | `$rc_annual` + `wolvdog_extra_pet_annual` |
+| Mensal | R$ 21,90/mês | R$ 10,95/mês | `$rc_monthly` + `wolvdog_extra_pet_monthly` |
+| Semestral (melhor valor) | R$ 109,90/semestre | R$ 54,95/semestre | `$rc_six_month` + `wolvdog_extra_pet_semiannual` |
 
 O plano cobre 1 cão; o cálculo do total por número de cães está em `services/pricing.ts`.
 - Primeiro acesso passa pelo onboarding (`app/onboarding.tsx`): tutor, cão, raça, peso/porte, idade, foco, meta semanal e lembrete.

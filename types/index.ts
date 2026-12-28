@@ -311,20 +311,20 @@ export interface ReviewItem {
 // Monetização
 // ---------------------------------------------------------------------------
 
-export type PlanPeriod = 'monthly' | 'semiannual' | 'annual';
+export type PlanPeriod = 'monthly' | 'semiannual';
 
 export interface PlanDiscount {
   percent: number;
-  /** Ex.: "R$ 220,99/ano". */
+  /** Ex.: "R$ 93,42/semestre". */
   priceLabel: string;
   pricePerMonthLabel: string;
-  /** Quanto tempo vale o desconto e o preço depois. Ex.: "R$ 220,99 no 1º ano; depois, R$ 259,99/ano". */
+  /** Quanto tempo vale o desconto e o preço depois. Ex.: "R$ 93,42 no 1º semestre; depois, R$ 109,90/semestre". */
   termsLabel: string;
 }
 
 export interface SubscriptionPlan {
   id: string;
-  /** Identificador do package no RevenueCat ($rc_monthly, $rc_six_month, $rc_annual). */
+  /** Identificador do package no RevenueCat ($rc_monthly, $rc_six_month). */
   revenueCatPackageId: string;
   /** Produto de assinatura adicional cobrado por cão extra (RevenueCat / lojas). */
   extraPetProductId: string;

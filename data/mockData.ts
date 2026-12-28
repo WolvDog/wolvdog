@@ -844,36 +844,23 @@ export const MOCK_PET: Pet = {
 /**
  * Planos do WolvDog Pro. O plano cobre 1 cão; cada cão adicional custa 50% do plano base
  * (assinatura adicional `extraPetProductId` nas lojas). Labels em services/pricing.ts.
+ * O primeiro da lista já vem selecionado no paywall.
  */
 export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
-  {
-    id: 'wolvdog_pro_annual',
-    revenueCatPackageId: '$rc_annual',
-    extraPetProductId: 'wolvdog_extra_pet_annual',
-    period: 'annual',
-    title: 'Anual',
-    priceCents: 25999,
-    extraPetPriceCents: 12999,
-    currency: 'BRL',
-    priceLabel: 'R$ 259,99/ano',
-    pricePerMonthLabel: 'R$ 21,67/mês',
-    trialDays: 0,
-    badge: 'MELHOR VALOR',
-    savingsPercent: 38,
-  },
   {
     id: 'wolvdog_pro_semiannual',
     revenueCatPackageId: '$rc_six_month',
     extraPetProductId: 'wolvdog_extra_pet_semiannual',
     period: 'semiannual',
     title: 'Semestral',
-    priceCents: 17999,
-    extraPetPriceCents: 8999,
+    priceCents: 10990,
+    extraPetPriceCents: 5495,
     currency: 'BRL',
-    priceLabel: 'R$ 179,99/semestre',
-    pricePerMonthLabel: 'R$ 30,00/mês',
+    priceLabel: 'R$ 109,90/semestre',
+    pricePerMonthLabel: 'R$ 18,32/mês',
     trialDays: 0,
-    savingsPercent: 14,
+    badge: 'MELHOR VALOR',
+    savingsPercent: 16,
   },
   {
     id: 'wolvdog_pro_monthly',
@@ -881,11 +868,11 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     extraPetProductId: 'wolvdog_extra_pet_monthly',
     period: 'monthly',
     title: 'Mensal',
-    priceCents: 3499,
-    extraPetPriceCents: 1749,
+    priceCents: 2190,
+    extraPetPriceCents: 1095,
     currency: 'BRL',
-    priceLabel: 'R$ 34,99/mês',
-    pricePerMonthLabel: 'R$ 34,99/mês',
+    priceLabel: 'R$ 21,90/mês',
+    pricePerMonthLabel: 'R$ 21,90/mês',
     trialDays: 0,
   },
 ];

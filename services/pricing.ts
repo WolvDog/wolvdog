@@ -6,7 +6,6 @@ export const EXTRA_PET_RATE = 0.5;
 const PERIOD_SUFFIX: Record<PlanPeriod, string> = {
   monthly: '/mês',
   semiannual: '/semestre',
-  annual: '/ano',
 };
 
 export function formatBRL(cents: number): string {
@@ -18,7 +17,7 @@ export interface PriceBreakdown {
   extraPets: number;
   extraCents: number;
   totalCents: number;
-  /** Ex.: "R$ 34,99/mês + 1 cão adicional (R$ 17,49) = R$ 52,48/mês". */
+  /** Ex.: "R$ 21,90/mês + 1 cão adicional (R$ 10,95) = R$ 32,85/mês". */
   summary: string;
 }
 

@@ -21,6 +21,12 @@ const PUBLIC_SITE_URL = 'https://wolvdog.expo.app';
 
 const STORE_NAME = Platform.OS === 'ios' ? 'App Store' : 'Google Play';
 
+/**
+ * No iPhone o desconto depende dos códigos de oferta da Apple, que o app ainda não usa: sem eles,
+ * o cupom apareceria aplicado e a cobrança sairia cheia. Por isso o campo fica escondido lá.
+ */
+const COUPONS_ENABLED = Platform.OS !== 'ios';
+
 const HEADLINES: Record<PaywallSource, { title: string; logan: string }> = {
   locked_module: {
     title: 'Desbloqueie a próxima fase!',
@@ -46,17 +52,19 @@ const HEADLINES: Record<PaywallSource, { title: string; logan: string }> = {
 
 export function PaywallModal() {
   const insets = useSafeAreaInsets();
-  const { visible, source, close, setPro, partnerCode, partner, setPartner } = useAppStore(
+  const { visible, source, close, setPro, partnerCode, savedPartner, setPartner } = useAppStore(
     useShallow((s) => ({
       visible: s.paywall.visible,
       source: s.paywall.source,
       close: s.closePaywall,
       setPro: s.setPro,
       partnerCode: s.user.partnerCode,
-      partner: s.user.partnerInfo,
+      savedPartner: s.user.partnerInfo,
       setPartner: s.setPartner,
     })),
   );
+
+  const partner = COUPONS_ENABLED ? savedPartner : null;
 
   const [plans, setPlans] = useState<SubscriptionPlan[]>(SUBSCRIPTION_PLANS);
   const [selectedId, setSelectedId] = useState(SUBSCRIPTION_PLANS[0]!.id);
@@ -65,9 +73,15 @@ export function PaywallModal() {
   const [couponInput, setCouponInput] = useState('');
   const [couponStatus, setCouponStatus] = useState<'idle' | 'checking' | 'invalid'>('idle');
 
+  // Relê o cupom salvo a cada abertura: o desconto dele pode ter mudado desde que foi aplicado.
   useEffect(() => {
-    if (visible && partnerCode && !partner) void lookupPartner(partnerCode).then((p) => p && setPartner(p));
-  }, [visible, partnerCode, partner, setPartner]);
+    if (!COUPONS_ENABLED || !visible || !partnerCode) return;
+    let active = true;
+    void lookupPartner(partnerCode).then((p) => active && p && setPartner(p));
+    return () => {
+      active = false;
+    };
+  }, [visible, partnerCode, setPartner]);
 
   // Preços vêm da loja (RevenueCat); com cupom de parceiro, cada plano traz também o preço com desconto.
   useEffect(() => {
@@ -186,17 +200,19 @@ export function PaywallModal() {
             <Text className="mb-3 mt-2" style={{ fontFamily: FONTS.display, fontSize: 20, color: COLORS.ink }}>
               ESCOLHA SEU PLANO
             </Text>
-            <CouponBox
-              partner={partner}
-              value={couponInput}
-              status={couponStatus}
-              onChange={(text) => {
-                setCouponInput(text);
-                if (couponStatus === 'invalid') setCouponStatus('idle');
-              }}
-              onApply={() => void applyCoupon()}
-              onRemove={() => setPartner(null)}
-            />
+            {COUPONS_ENABLED && (
+              <CouponBox
+                partner={partner}
+                value={couponInput}
+                status={couponStatus}
+                onChange={(text) => {
+                  setCouponInput(text);
+                  if (couponStatus === 'invalid') setCouponStatus('idle');
+                }}
+                onApply={() => void applyCoupon()}
+                onRemove={() => setPartner(null)}
+              />
+            )}
             {plans.map((plan) => (
               <PlanCard key={plan.id} plan={plan} selected={plan.id === selectedId} onPress={() => setSelectedId(plan.id)} />
             ))}

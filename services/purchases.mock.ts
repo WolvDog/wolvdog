@@ -6,8 +6,8 @@ import type { PurchaseResult } from './purchases.types';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const MONTHS: Record<PlanPeriod, number> = { monthly: 1, semiannual: 6, annual: 12 };
-const SUFFIX: Record<PlanPeriod, string> = { monthly: '/mês', semiannual: '/semestre', annual: '/ano' };
+const MONTHS: Record<PlanPeriod, number> = { monthly: 1, semiannual: 6 };
+const SUFFIX: Record<PlanPeriod, string> = { monthly: '/mês', semiannual: '/semestre' };
 
 /**
  * Preço com cupom calculado no aparelho, só para a compra simulada e para a web (que não vende).
