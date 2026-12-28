@@ -97,9 +97,9 @@ Projeto EAS: `@wolvdogs-team/wolvdog` (conta Expo do contato@wolvdog.com). Perfi
 
 Firebase (FCM V1): `google-services.json` no projeto; a chave de servidor fica nas credenciais do EAS. Cada aparelho logado e com notificações permitidas salva seu Expo push token na tabela `push_tokens` (migração 008, `services/push.ts`); ao sair da conta o token é removido. Teste manual: pegue o token no Supabase e envie por https://expo.dev/notifications.
 
-## Versão web (iPhone)
+## Endereço web
 
-PWA publicada em https://wolvdog.expo.app (EAS Hosting). Para atualizar: `npx expo export --platform web` e `npx eas-cli deploy --prod`. No iPhone: Safari → Compartilhar → Adicionar à Tela de Início. Sem vibração, lembretes ou push.
+O app web foi encerrado em 28/12/2026. https://wolvdog.expo.app (EAS Hosting) mostra uma página com os links das lojas (`components/WebClosedPage.tsx`) e **precisa continuar no ar**: hospeda /privacidade, /termos-de-uso e /excluir-conta, exigidas pelas lojas. Para atualizar: `npx expo export --platform web` e `npx eas-cli deploy --prod`. Em desenvolvimento (`npx expo start --web`) o app abre normalmente.
 
 ## Próximos passos de integração
 

@@ -1,14 +1,15 @@
 import '../global.css';
 
 import { Oswald_500Medium, Oswald_700Bold, useFonts } from '@expo-google-fonts/oswald';
-import { Stack } from 'expo-router';
+import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { AppState, Text, View } from 'react-native';
+import { AppState, Platform, Text, View } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 
 import { Logan } from '@/components/Logan';
 import { PaywallModal } from '@/components/PaywallModal';
+import { PUBLIC_WEB_PATHS, WebClosedPage } from '@/components/WebClosedPage';
 import { COLORS } from '@/constants/theme';
 import { useReminderSync } from '@/hooks/useReminderSync';
 import { fetchActiveExpert } from '@/services/experts';
@@ -21,7 +22,11 @@ import { useAppStore } from '@/store/useAppStore';
 // Erro ao desenhar uma tela: mostra a tela de erro do router (com "tentar de novo") em vez de fechar o app.
 export { ErrorBoundary } from 'expo-router';
 
+/** App web encerrado: publicado, só abre as páginas legais. Em desenvolvimento a web segue funcionando. */
+const WEB_CLOSED = Platform.OS === 'web' && !__DEV__;
+
 export default function RootLayout() {
+  const pathname = usePathname();
   const [fontsLoaded] = useFonts({ Oswald_500Medium, Oswald_700Bold });
   const { hasHydrated, hasOnboarded, authReady, authUserId, authSkipped, loginRequested, syncStatus, reconcileStreakOnOpen } = useAppStore(
     useShallow((s) => ({
@@ -80,6 +85,8 @@ export default function RootLayout() {
       </View>
     );
   }
+
+  if (WEB_CLOSED && !PUBLIC_WEB_PATHS.includes(pathname.replace(/\/$/, ''))) return <WebClosedPage />;
 
   return (
     <>
